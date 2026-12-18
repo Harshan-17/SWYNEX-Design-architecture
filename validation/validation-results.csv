@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied CSV input,Accept all 24 rows with zero validation errors.,Read 24 records; 0 validation error(s).,PASS,validation/evidence/validation-run.txt (T01)
+T02,Empty/header-only input,Reject input with an explicit no-data-rows validation message.,Rejected input: input contains no data rows,PASS,validation/test-inputs/empty-input.csv; validation/evidence/validation-run.txt (T02)
+T03,Negative requests constraint violation,Reject the synthetic row and identify requests as non-negative constraint violation.,Rejected input: row 2: 'requests' must be non-negative (got -1),PASS,validation/test-inputs/constraint-violation.csv; validation/evidence/validation-run.txt (T03)
+T04,CSV and mock JSON consistency,Both supplied representations contain the same 24 records and field values.,CSV rows=24; JSON rows=24; normalized records identical=True.,PASS,inputs/original/practice-data.csv; inputs/original/mock-input.json; validation/evidence/validation-run.txt (T04)
