@@ -1,0 +1,6 @@
+T01: Read 24 records; 0 validation error(s).
+T02: Rejected input: input contains no data rows
+T03: Rejected input: row 2: 'requests' must be non-negative (got -1)
+T04: CSV rows=24; JSON rows=24; normalized records identical=True.
+SUMMARY: 4/4 tests passed.
+Interpretation: PASS means the validator behaved as expected; T02 and T03 intentionally reject their synthetic test inputs.
