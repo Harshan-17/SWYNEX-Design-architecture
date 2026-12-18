@@ -1,0 +1,35 @@
+{
+  "dataset_label": "Synthetic / fictional practice data supplied for SWYNEX Task 01",
+  "record_count": 24,
+  "fields": [
+    "component",
+    "environment",
+    "requests",
+    "storage_gb",
+    "unit_cost"
+  ],
+  "component_counts": {
+    "compute": 7,
+    "network": 7,
+    "storage": 10
+  },
+  "environment_counts": {
+    "local": 11,
+    "preview": 13
+  },
+  "numeric_ranges": {
+    "requests": {
+      "min": 222,
+      "max": 9897
+    },
+    "storage_gb": {
+      "min": 2,
+      "max": 10
+    },
+    "unit_cost": {
+      "min": 20,
+      "max": 34
+    }
+  },
+  "missing_or_blank_cells": 0
+}
