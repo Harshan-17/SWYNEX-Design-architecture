@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<defs><style>
+.t{font:700 30px Arial;fill:#14243d}.s{font:15px Arial;fill:#50617a}.h{font:700 19px Arial;fill:#183555}.b{font:15px Arial;fill:#344b67}
+.zone{fill:#f6f9fd;stroke:#7193bc;stroke-width:2.5;stroke-dasharray:10 7}.card{fill:#fff;stroke:#aebfd2;stroke-width:2}
+.blue{fill:#edf5ff;stroke:#6795d5;stroke-width:2}.purple{fill:#f4f0ff;stroke:#9a83db;stroke-width:2}.green{fill:#effaf4;stroke:#69ae89;stroke-width:2}.amber{fill:#fff7e8;stroke:#d6aa55;stroke-width:2}
+.line{stroke:#496785;stroke-width:3;fill:none}.dash{stroke:#7c6bb2;stroke-width:2.5;stroke-dasharray:8 7;fill:none}
+</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#496785"/></marker></defs>
+<rect width="1600" height="980" fill="#fff"/>
+<text x="55" y="58" class="t">SWYNEX | Task 01 — Demo Web Deployment Architecture</text><text x="55" y="88" class="s">Provider-neutral logical design • simulated preview environment • no production resources</text>
+<rect x="55" y="125" width="1490" height="105" rx="18" class="card"/><text x="80" y="158" class="h">DEVELOPMENT &amp; RELEASE CONTROL PLANE</text>
+<rect x="85" y="175" width="270" height="42" rx="9" class="purple"/><text x="220" y="202" text-anchor="middle" class="b">Developer / Reviewer • MFA</text>
+<rect x="425" y="175" width="290" height="42" rx="9" class="card"/><text x="570" y="202" text-anchor="middle" class="b">Source repository</text>
+<rect x="785" y="175" width="320" height="42" rx="9" class="blue"/><text x="945" y="202" text-anchor="middle" class="b">CI build • tests • dependency scan</text>
+<rect x="1175" y="175" width="330" height="42" rx="9" class="green"/><text x="1340" y="202" text-anchor="middle" class="b">Approved artifact / release gate</text>
+<path d="M355 196 H420 M715 196 H780 M1105 196 H1170" class="line" marker-end="url(#a)"/>
+<rect x="55" y="275" width="370" height="590" rx="22" class="zone"/><text x="82" y="315" class="h">A. LOCAL SANDBOX BOUNDARY</text><text x="82" y="344" class="s">Developer workstation • isolated from preview</text>
+<rect x="95" y="390" width="290" height="90" rx="13" class="blue"/><text x="240" y="425" text-anchor="middle" class="h">Local app runtime</text><text x="240" y="453" text-anchor="middle" class="b">Container / local web server</text>
+<rect x="95" y="525" width="290" height="90" rx="13" class="purple"/><text x="240" y="560" text-anchor="middle" class="h">Test identity</text><text x="240" y="588" text-anchor="middle" class="b">Mock OIDC claims • test roles</text>
+<rect x="95" y="660" width="290" height="105" rx="13" class="green"/><text x="240" y="698" text-anchor="middle" class="h">Local test storage</text><text x="240" y="725" text-anchor="middle" class="b">Fixture files • disposable DB</text><text x="240" y="747" text-anchor="middle" class="s">Synthetic data only</text>
+<path d="M240 480 V520 M240 615 V655" class="line" marker-end="url(#a)"/><text x="82" y="812" class="s">Network: loopback / local-only</text><text x="82" y="837" class="s">No public ingress • no real credentials</text>
+<rect x="465" y="275" width="1080" height="590" rx="22" class="zone"/><text x="495" y="315" class="h">B. ISOLATED PREVIEW CLOUD BOUNDARY</text><text x="495" y="344" class="s">Separate project/account • VPC/VNet • private routing • not production</text>
+<rect x="500" y="380" width="300" height="420" rx="16" fill="#fbf9ff" stroke="#9a83db" stroke-width="2"/><text x="525" y="414" class="h">IDENTITY &amp; ACCESS</text>
+<rect x="530" y="445" width="240" height="82" rx="12" class="purple"/><text x="650" y="479" text-anchor="middle" class="h">Identity provider</text><text x="650" y="504" text-anchor="middle" class="b">OIDC / OAuth 2.0 • MFA</text>
+<rect x="530" y="555" width="240" height="92" rx="12" class="card"/><text x="650" y="590" text-anchor="middle" class="h">Authorization policy</text><text x="650" y="616" text-anchor="middle" class="b">RBAC • least privilege</text><text x="650" y="636" text-anchor="middle" class="s">Human + workload identities</text>
+<rect x="530" y="675" width="240" height="90" rx="12" class="amber"/><text x="650" y="711" text-anchor="middle" class="h">Secrets manager</text><text x="650" y="738" text-anchor="middle" class="b">Runtime-injected secrets</text>
+<path d="M650 527 V550 M650 647 V670" class="dash" marker-end="url(#a)"/>
+<rect x="835" y="380" width="675" height="180" rx="16" fill="#eff6ff" stroke="#6795d5" stroke-width="2"/><text x="860" y="414" class="h">PUBLIC EDGE / NETWORK INGRESS ZONE</text>
+<rect x="865" y="445" width="165" height="82" rx="12" class="card"/><text x="947" y="480" text-anchor="middle" class="h">DNS</text><text x="947" y="505" text-anchor="middle" class="s">Domain resolution</text>
+<rect x="1070" y="445" width="180" height="82" rx="12" class="blue"/><text x="1160" y="480" text-anchor="middle" class="h">CDN + WAF</text><text x="1160" y="505" text-anchor="middle" class="s">TLS • filtering • rate limit</text>
+<rect x="1290" y="445" width="190" height="82" rx="12" class="card"/><text x="1385" y="480" text-anchor="middle" class="h">HTTPS ingress</text><text x="1385" y="505" text-anchor="middle" class="s">Load balancer</text>
+<path d="M1030 486 H1065 M1250 486 H1285" class="line" marker-end="url(#a)"/>
+<rect x="835" y="595" width="390" height="205" rx="16" fill="#effaf4" stroke="#69ae89" stroke-width="2"/><text x="860" y="630" class="h">PRIVATE APPLICATION SUBNET</text>
+<rect x="865" y="660" width="330" height="82" rx="12" class="green"/><text x="1030" y="694" text-anchor="middle" class="h">Web / API service</text><text x="1030" y="719" text-anchor="middle" class="b">No public IP • autoscale policy</text>
+<rect x="865" y="755" width="330" height="32" rx="8" class="card"/><text x="1030" y="777" text-anchor="middle" class="s">Runtime identity: scoped service role</text>
+<rect x="1260" y="595" width="250" height="205" rx="16" fill="#fff7e8" stroke="#d6aa55" stroke-width="2"/><text x="1285" y="630" class="h">PRIVATE DATA ZONE</text>
+<rect x="1290" y="660" width="190" height="58" rx="10" class="amber"/><text x="1385" y="696" text-anchor="middle" class="h">Object storage</text>
+<rect x="1290" y="735" width="190" height="48" rx="10" class="amber"/><text x="1385" y="765" text-anchor="middle" class="h">Managed DB</text>
+<path d="M1385 530 V575 H1195 V700" class="line" marker-end="url(#a)"/><text x="1222" y="578" class="s">HTTPS only</text><path d="M1195 700 H1285" class="line" marker-end="url(#a)"/><text x="1218" y="688" class="s">Private service calls</text>
+<path d="M770 486 H815 V700 H860 M770 720 H815 V770 H860" class="dash" marker-end="url(#a)"/>
+<path d="M1340 230 V265 H1530 V585 H1195 V655" class="dash"/><text x="1285" y="260" class="s">Approved deployment control plane (not user traffic)</text>
+<rect x="465" y="890" width="1080" height="52" rx="12" class="card"/><text x="1005" y="922" text-anchor="middle" class="b">OBSERVABILITY PLANE: centralized logs • metrics • traces • security audit events • restricted access</text>
+<text x="55" y="955" class="s">Design controls: encrypt in transit/at rest • private data access • backups/versioning • restore testing • no secrets in source control</text>
+</svg>
